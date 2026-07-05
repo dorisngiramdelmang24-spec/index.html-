@@ -2,143 +2,201 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Squishy Dreams</title>
+<title>Squishy Dreams Shop</title>
 
 <style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#ffeef7;
-    color:#ff4f8b;
+body {
+  font-family: Arial;
+  background: #ffe6f2;
+  margin: 0;
 }
 
-header{
-    background:#ffb6d9;
-    padding:20px;
-    text-align:center;
-    color:white;
+header {
+  background: hotpink;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 24px;
 }
 
-nav{
-    background:white;
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:15px;
-    font-weight:bold;
+.topbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
 }
 
-nav a{
-    color:#ff4f8b;
-    text-decoration:none;
+input {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  width: 200px;
 }
 
-.hero{
-    text-align:center;
-    padding:80px 20px;
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.hero h1{
-    font-size:60px;
-    margin:0;
+.product {
+  background: white;
+  width: 200px;
+  margin: 10px;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
-.hero p{
-    font-size:22px;
+.product img {
+  width: 100%;
+  border-radius: 10px;
 }
 
-.button{
-    display:inline-block;
-    margin-top:20px;
-    background:#ff4f8b;
-    color:white;
-    padding:15px 35px;
-    border-radius:40px;
-    text-decoration:none;
-    font-size:20px;
+button {
+  background: hotpink;
+  color: white;
+  border: none;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.products{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    padding:40px;
+.soldout {
+  background: gray;
+  cursor: not-allowed;
 }
 
-.card{
-    background:white;
-    width:220px;
-    border-radius:20px;
-    padding:20px;
-    text-align:center;
-    box-shadow:0 4px 12px rgba(0,0,0,.1);
+.cart {
+  position: fixed;
+  right: 10px;
+  top: 80px;
+  background: white;
+  padding: 10px;
+  width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
 }
 
-.card img{
-    width:100%;
-    border-radius:15px;
-}
-
-footer{
-    background:#ffb6d9;
-    color:white;
-    text-align:center;
-    padding:20px;
-    margin-top:40px;
+.checkout {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  background: hotpink;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
 }
 </style>
-
 </head>
+
 <body>
 
-<header>
-<h1>🩷 Squishy Dreams 🩷</h1>
-<p>Your Happy Place for the Cutest Squishies!</p>
-</header>
+<header>💗 Squishy Dreams Shop 💗</header>
 
-<nav>
-<a href="#">Home</a>
-<a href="#">Shop</a>
-<a href="#">Best Sellers</a>
-<a href="#">Mystery Boxes</a>
-<a href="#">Contact</a>
-</nav>
-
-<section class="hero">
-<h1>Welcome!</h1>
-<p>Soft • Cute • Collectible</p>
-<a class="button" href="#">Shop Now</a>
-</section>
-
-<h2 style="text-align:center;">✨ Best Sellers ✨</h2>
-
-<div class="products">
-
-<div class="card">
-<img src="https://placehold.co/200x200/pink/white?text=Squishy" alt="Squishy">
-<h3>Peach Squishy</h3>
-<p>$6.99</p>
+<div class="topbar">
+  🔎 <input type="text" id="search" placeholder="Search squishies..." onkeyup="searchItems()">
 </div>
 
-<div class="card">
-<img src="https://placehold.co/200x200/ffd6ec/ff4f8b?text=NeeDoh" alt="NeeDoh">
-<h3>NeeDoh</h3>
-<p>$5.99</p>
-</div>
+<div class="container" id="shop">
 
-<div class="card">
-<img src="https://placehold.co/200x200/ffc4df/ffffff?text=Mystery" alt="Mystery Box">
-<h3>Mystery Box</h3>
-<p>$19.99</p>
-</div>
+  <div class="product" data-name="pink bear squishy" data-price="3">
+    <img src="https://i.imgur.com/8Km9tLL.png">
+    <h3>Pink Bear Squishy</h3>
+    <p>$3</p>
+    <button onclick="addToCart('Pink Bear Squishy', 3)">Add to Cart</button>
+    <button class="soldout" disabled>Sold Out</button>
+  </div>
+
+  <div class="product" data-name="ice cream squishy" data-price="4">
+    <img src="https://i.imgur.com/5cX1Q9X.png">
+    <h3>Ice Cream Squishy</h3>
+    <p>$4</p>
+    <button onclick="addToCart('Ice Cream Squishy', 4)">Add to Cart</button>
+  </div>
+
+  <div class="product" data-name="galaxy squishy" data-price="5">
+    <img src="https://i.imgur.com/3XjKQZf.png">
+    <h3>Galaxy Squishy</h3>
+    <p>$5</p>
+    <button onclick="addToCart('Galaxy Squishy', 5)">Add to Cart</button>
+    <button class="soldout" disabled>Sold Out</button>
+  </div>
 
 </div>
 
-<footer>
-© 2026 Squishy Dreams 💕
-</footer>
+<div class="cart">
+  <h3>🛒 Cart</h3>
+  <ul id="cartList"></ul>
+  <p><b>Total: $<span id="total">0</span></b></p>
+</div>
+
+<div class="checkout" onclick="checkout()">
+💳 Checkout
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  total += price;
+  updateCart();
+}
+
+function updateCart() {
+  let list = document.getElementById("cartList");
+  list.innerHTML = "";
+
+  cart.forEach((item, index) => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " ($" + item.price + ")";
+
+    li.onclick = function() {
+      total -= item.price;
+      cart.splice(index, 1);
+      updateCart();
+    };
+
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").textContent = total;
+}
+
+function searchItems() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let products = document.getElementsByClassName("product");
+
+  for (let p of products) {
+    let name = p.getAttribute("data-name");
+    p.style.display = name.includes(input) ? "block" : "none";
+  }
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  let msg = "🧾 Order Summary:\n\n";
+  cart.forEach(i => {
+    msg += i.name + " - $" + i.price + "\n";
+  });
+
+  msg += "\nTotal: $" + total;
+  alert(msg);
+
+  cart = [];
+  total = 0;
+  updateCart();
+}
+</script>
 
 </body>
 </html>
